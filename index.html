@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wallace Neuro & 24/7 Legal Intake - Buyer's Visual Guide</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #1a1a1a;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            overflow: hidden;
+        }
+
+        .hero {
+            background: linear-gradient(135deg, #0f2a4a 0%, #2c5282 100%);
+            color: white;
+            padding: 4rem 3rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            opacity: 0.9;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .content {
+            padding: 3rem;
+        }
+
+        .product-selector {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .product-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            border: 3px solid transparent;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+            border-color: #0f2a4a;
+        }
+
+        .product-card.wallace {
+            background: linear-gradient(135deg, #134e4a 0%, #0f766e 100%);
+            color: white;
+        }
+
+        .product-card.legal-intake {
+            background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%);
+            color: white;
+        }
+
+        .product-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-card h2 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .product-card p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .step-section {
+            margin: 3rem 0;
+        }
+
+        .step-header {
+            background: linear-gradient(90deg, #0f2a4a 0%, #2c5282 100%);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin-bottom: 2rem;
+        }
+
+        .step-header h2 {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .step-container {
+            display: grid;
+            grid-template-columns: 80px 1fr;
+            gap: 2rem;
+            margin-bottom: 3rem;
+            padding: 2rem;
+            background: #f8f9fa;
+            border-radius: 15px;
+            border-left: 5px solid #0f2a4a;
+        }
+
+        .step-number-box {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #0f2a4a 0%, #2c5282 100%);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            font-weight: bold;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .step-content h3 {
+            font-size: 1.8rem;
+            color: #0f2a4a;
+            margin-bottom: 1rem;
+        }
+
+        .step-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .visual-box {
+            background: white;
+            border: 2px dashed #0f2a4a;
+            border-radius: 10px;
+            padding: 1.5rem;
+            margin: 1rem 0;
+        }
+
+        .code-box {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            padding: 1.5rem;
+            border-radius: 10px;
+            font-family: 'Monaco', 'Courier New', monospace;
+            font-size: 0.95rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+        }
+
+        .code-box .comment {
+            color: #6a9955;
+        }
+
+        .code-box .command {
+            color: #4ec9b0;
+        }
+
+        .screenshot-placeholder {
+            background: linear-gradient(135deg, #e0e7ff 0%, #c7d2fe 100%);
+            border: 3px solid #4f46e5;
+            border-radius: 15px;
+            padding: 3rem;
+            text-align: center;
+            margin: 1.5rem 0;
+        }
+
+        .screenshot-placeholder .icon {
+            font-size: 5rem;
+            margin-bottom: 1rem;
+        }
+
+        .screenshot-placeholder p {
+            font-size: 1.2rem;
+            color: #4f46e5;
+            font-weight: 600;
+        }
+
+        .tip-box {
+            background: #fef3c7;
+            border-left: 5px solid #f59e0b;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .tip-box .icon {
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        .success-box {
+            background: #d1fae5;
+            border-left: 5px solid #10b981;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .warning-box {
+            background: #fee2e2;
+            border-left: 5px solid #ef4444;
+            padding: 1.5rem;
+            border-radius: 10px;
+            margin: 1.5rem 0;
+        }
+
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+            margin: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 1rem;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #0f2a4a 0%, #2c5282 100%);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-bottom: 2rem;
+        }
+
+        .timeline-item::before {
+            content: '✓';
+            position: absolute;
+            left: -2.2rem;
+            top: 0.3rem;
+            width: 2rem;
+            height: 2rem;
+            background: #10b981;
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+        }
+
+        .button-demo {
+            display: inline-block;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, #0f2a4a 0%, #2c5282 100%);
+            color: white;
+            border-radius: 30px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s;
+            margin: 0.5rem;
+        }
+
+        .button-demo:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .checklist {
+            list-style: none;
+            padding: 0;
+        }
+
+        .checklist li {
+            padding: 0.8rem;
+            margin: 0.5rem 0;
+            background: white;
+            border-left: 4px solid #10b981;
+            border-radius: 5px;
+            font-size: 1.1rem;
+        }
+
+        .checklist li::before {
+            content: '☑ ';
+            color: #10b981;
+            font-size: 1.3rem;
+            margin-right: 0.5rem;
+        }
+
+        .price-badge {
+            display: inline-block;
+            background: #10b981;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 20px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin: 1rem 0;
+        }
+
+        @media print {
+            body {
+                background: white;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+            }
+
+            .button-demo {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="hero">
+            <h1>🎯 Welcome to Your Legal Tech Suite</h1>
+            <p>Complete visual guide for purchasing, onboarding, and getting started with Wallace Neuro Expert & 24/7 Legal Intake</p>
+        </div>
+
+        <div class="content">
+            <!-- PRODUCT OVERVIEW -->
+            <div class="step-section">
+                <div class="step-header">
+                    <h2>Choose Your Service</h2>
+                    <p>Select the service you'd like to learn about:</p>
+                </div>
+
+                <div class="product-selector">
+                    <div class="product-card wallace">
+                        <div class="product-icon">🧠</div>
+                        <h2>Wallace Neuro Expert</h2>
+                        <p>Pediatric neurologist expert witness services for TBI, birth injury, and shaken baby cases</p>
+                        <div class="price-badge">For Attorneys</div>
+                    </div>
+
+                    <div class="product-card legal-intake">
+                        <div class="product-icon">📞</div>
+                        <h2>24/7 Legal Intake</h2>
+                        <p>AI-powered phone answering service that never misses a client call</p>
+                        <div class="price-badge">For Law Firms</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- WALLACE NEURO SECTION -->
+            <div class="step-section">
+                <div class="step-header">
+                    <h2>🧠 Wallace Neuro Expert - Attorney Guide</h2>
+                    <p>How to submit cases for expert review</p>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="step-container">
+                    <div class="step-number-box">1</div>
+                    <div class="step-content">
+                        <h3>Visit the Website</h3>
+                        <p>Open your browser and go to:</p>
+                        <div class="code-box">
+                            <span class="command">https://wallaceneuroexpert.com</span>
+                        </div>
+                        <div class="screenshot-placeholder">
+                            <div class="icon">🌐</div>
+                            <p>Homepage: Professional design with navy, gold, and cream colors</p>
+                            <p style="margin-top: 1rem; font-size: 1rem;">You'll see Dr. Wallace's credentials, areas of expertise, and contact information</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-container">
+                    <div class="step-number-box">2</div>
+                    <div class="step-content">
+                        <h3>Access Attorney Portal</h3>
+                        <p>Click the "Attorney Portal" button in the navigation menu or hero section.</p>
+                        <div class="screenshot-placeholder">
+                            <div class="icon">🔐</div>
+                            <p>Password-Protected Portal</p>
+                        </div>
+                        <div class="visual-box">
+                            <strong>Enter Password:</strong>
+                            <div class="code-box">
+                                Password: <span class="command">WallaceNeuro2026</span>
+                            </div>
+                        </div>
+                        <div class="tip-box">
+                            <span class="icon">💡</span>
+                            <strong>Tip:</strong> Password is case-sensitive. Copy it exactly: WallaceNeuro2026
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-container">
+                    <div class="step-number-box">3</div>
+                    <div class="step-content">
+                        <h3>Submit Your Case</h3>
+                        <p>Once inside the portal, click the "Submit Case Now" button.</p>
+                        <div class="screenshot-placeholder">
+                            <div class="icon">📝</div>
+                            <p>9-Field Case Submission Form</p>
+                            <p style="margin-top: 1rem; font-size: 1rem;">Professional form with real-time validation</p>
+                        </div>
+                        <p><strong>You'll be asked for:</strong></p>
+                        <ul class="checklist">
+                            <li>Your name and law firm</li>
+                            <li>Contact email and phone</li>
+                            <li>Case type (Pediatric TBI, Birth Injury, Shaken Baby, Adult TBI, Other)</li>
+                            <li>Case description (minimum 100 characters)</li>
+                            <li>Estimated case value</li>
+                            <li>Urgency level (Routine, Expedited, Urgent)</li>
+                            <li>Medical records URL (optional)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-container">
+                    <div class="step-number-box">4</div>
+                    <div class="step-content">
+                        <h3>Receive Confirmation</h3>
+                        <p>After submitting, you'll instantly receive:</p>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem;">On-Screen Confirmation</strong>
+                                <p>Success message with your unique reference number</p>
+                                <div class="visual-box">
+                                    <strong>Example Reference Number:</strong>
+                                    <div class="code-box">
+                                        <span class="command">WN-20260401-ABC123</span>
+                                    </div>
+                                    <p style="margin-top: 0.5rem;"><em>Write this down for tracking your case!</em></p>
+                                </div>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem;">Email Confirmation</strong>
+                                <p>Detailed confirmation sent to your email with:</p>
+                                <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                    <li>Your reference number</li>
+                                    <li>Case details you submitted</li>
+                                    <li>Expected review timeline (48 hours)</li>
+                                    <li>Contact information for follow-up</li>
+                                </ul>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem;">Dr. Wallace Receives</strong>
+                                <p>Dwayne gets SMS notification immediately with case summary</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-container">
+                    <div class="step-number-box">5</div>
+                    <div class="step-content">
+                        <h3>Wait for Review</h3>
+                        <div class="success-box">
+                            <strong>✅ What Happens Next:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>Dr. Wallace reviews your case within 48 hours</li>
+                                <li>You'll receive a response via email or phone</li>
+                                <li>If accepted, engagement terms will be discussed</li>
+                                <li>Medical records will be requested if needed</li>
+                            </ul>
+                        </div>
+                        <div class="tip-box">
+                            <span class="icon">💡</span>
+                            <strong>Pro Tip:</strong> For urgent cases, select "Urgent" priority and follow up with a phone call to (843) 892-5721
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 24/7 LEGAL INTAKE SECTION -->
+            <div class="step-section">
+                <div class="step-header">
+                    <h2>📞 24/7 Legal Intake - Law Firm Onboarding</h2>
+                    <p>How to get your AI phone system up and running</p>
+                </div>
+
+                <!-- Step 1 -->
+                <div class="step-container">
+                    <div class="step-number-box">1</div>
+                    <div class="step-content">
+                        <h3>Sign Up for Beta</h3>
+                        <p>Visit the website and join the beta program:</p>
+                        <div class="code-box">
+                            <span class="command">https://247legalintake.com</span>
+                        </div>
+                        <div class="screenshot-placeholder">
+                            <div class="icon">🏠</div>
+                            <p>Homepage with "Join Beta Program" CTA</p>
+                        </div>
+                        <p style="margin-top: 1rem;"><strong>Fill out the beta signup form with:</strong></p>
+                        <ul class="checklist">
+                            <li>Firm name and practice areas</li>
+                            <li>Primary contact email</li>
+                            <li>Phone number</li>
+                            <li>Current call volume (approximate)</li>
+                            <li>Pain points (missed calls, after-hours coverage, etc.)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="step-container">
+                    <div class="step-number-box">2</div>
+                    <div class="step-content">
+                        <h3>Receive Your Reference Number</h3>
+                        <p>Upon submission, you'll instantly receive:</p>
+                        <div class="visual-box">
+                            <strong>Your Unique Reference Number:</strong>
+                            <div class="code-box">
+                                <span class="command">LI-20260401-XYZ123</span>
+                            </div>
+                            <p style="margin-top: 0.5rem;"><em>Save this! You'll use it to track your onboarding status.</em></p>
+                        </div>
+                        <div class="success-box">
+                            <strong>✅ You'll Also Receive:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li>Confirmation email with next steps</li>
+                                <li>Link to track your onboarding status in real-time</li>
+                                <li>Expected go-live date (3-5 business days for beta, 24-48 hours for standard)</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="step-container">
+                    <div class="step-number-box">3</div>
+                    <div class="step-content">
+                        <h3>Track Your Status</h3>
+                        <p>Monitor your onboarding progress in real-time:</p>
+                        <div class="code-box">
+                            <span class="command">https://247legalintake.com/onboarding/status/[your-reference-number]</span>
+                        </div>
+                        <div class="screenshot-placeholder">
+                            <div class="icon">📊</div>
+                            <p>Real-Time Status Tracker</p>
+                            <p style="margin-top: 1rem; font-size: 1rem;">Watch your progress through 5 stages</p>
+                        </div>
+                        <p><strong>5-Stage Onboarding Process:</strong></p>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem; color: #6b7280;">Stage 1: Received</strong>
+                                <p>Your signup received, team notified</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem; color: #f59e0b;">Stage 2: Configuring</strong>
+                                <p>Voice AI agent being configured with your firm details</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem; color: #3b82f6;">Stage 3: Provisioning</strong>
+                                <p>Phone number being assigned and configured</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem; color: #f97316;">Stage 4: Testing</strong>
+                                <p>Test calls being made to ensure quality</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem; color: #10b981;">Stage 5: Complete</strong>
+                                <p>System ready! You receive credentials and training</p>
+                            </div>
+                        </div>
+                        <div class="tip-box">
+                            <span class="icon">💡</span>
+                            <strong>Pro Tip:</strong> The status page auto-refreshes every 30 seconds. Bookmark it to check progress anytime!
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 4 -->
+                <div class="step-container">
+                    <div class="step-number-box">4</div>
+                    <div class="step-content">
+                        <h3>Receive Your Phone Number</h3>
+                        <p>When onboarding is complete, you'll receive:</p>
+                        <div class="success-box">
+                            <strong>✅ Welcome Package Includes:</strong>
+                            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                                <li><strong>Dedicated Phone Number:</strong> Your new 24/7 intake line</li>
+                                <li><strong>Dashboard Access:</strong> View all calls, leads, transcripts</li>
+                                <li><strong>Forwarding Setup:</strong> Where to send qualified leads</li>
+                                <li><strong>Voice Scripts:</strong> Customized for your practice areas</li>
+                                <li><strong>Training Video:</strong> 10-minute walkthrough</li>
+                                <li><strong>Support Contact:</strong> Direct line for questions</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 5 -->
+                <div class="step-container">
+                    <div class="step-number-box">5</div>
+                    <div class="step-content">
+                        <h3>Test & Go Live</h3>
+                        <p>Final steps before launching:</p>
+                        <div class="timeline">
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem;">Make Test Call</strong>
+                                <p>Call your new number to experience the client journey</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem;">Review First Transcript</strong>
+                                <p>Check how the AI captured the call details</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem;">Adjust Scripts (Optional)</strong>
+                                <p>Request any tweaks to greeting or questions</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem;">Update Marketing</strong>
+                                <p>Add new number to website, ads, business cards</p>
+                            </div>
+                            <div class="timeline-item">
+                                <strong style="font-size: 1.2rem;">Launch!</strong>
+                                <p>Start capturing leads 24/7</p>
+                            </div>
+                        </div>
+                        <div class="success-box" style="margin-top: 2rem;">
+                            <strong style="font-size: 1.3rem;">🎉 Congratulations!</strong>
+                            <p style="margin-top: 0.5rem;">Your law firm now has 24/7 professional intake coverage. Never miss another client call!</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PRICING & NEXT STEPS -->
+            <div class="step-section">
+                <div class="step-header">
+                    <h2>💰 Investment & Value</h2>
+                </div>
+
+                <div class="product-selector" style="margin-top: 2rem;">
+                    <div style="background: linear-gradient(135deg, #134e4a 0%, #0f766e 100%); color: white; padding: 2rem; border-radius: 15px;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">Wallace Neuro Expert</h3>
+                        <div class="price-badge" style="background: #d4af37; font-size: 1.3rem;">Per Case Basis</div>
+                        <p style="margin-top: 1rem; font-size: 1.1rem;">Expert witness fees discussed during engagement. Competitive rates for high-quality pediatric neurology expertise.</p>
+                        <ul style="margin: 1rem 0 1rem 1.5rem; font-size: 1.05rem;">
+                            <li>Case review within 48 hours</li>
+                            <li>Board-certified pediatric neurologist</li>
+                            <li>Expert testimony for TBI, birth injury, shaken baby cases</li>
+                            <li>Detailed medical opinions</li>
+                        </ul>
+                    </div>
+
+                    <div style="background: linear-gradient(135deg, #1e3a8a 0%, #3b82f6 100%); color: white; padding: 2rem; border-radius: 15px;">
+                        <h3 style="font-size: 1.8rem; margin-bottom: 1rem;">24/7 Legal Intake</h3>
+                        <div class="price-badge" style="background: #10b981; font-size: 1.3rem;">Beta Pricing Available</div>
+                        <p style="margin-top: 1rem; font-size: 1.1rem;">Beta program: Special pricing for early adopters. Full pricing available upon inquiry.</p>
+                        <ul style="margin: 1rem 0 1rem 1.5rem; font-size: 1.05rem;">
+                            <li>3-5 business days beta setup (vs 24-48 hours standard)</li>
+                            <li>Dedicated phone number included</li>
+                            <li>Unlimited calls</li>
+                            <li>Dashboard access</li>
+                            <li>Priority support</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SUPPORT & CONTACT -->
+            <div class="step-section">
+                <div class="step-header">
+                    <h2>📞 Questions? Need Help?</h2>
+                </div>
+
+                <div style="background: #f8f9fa; padding: 2rem; border-radius: 15px; margin-top: 2rem;">
+                    <h3 style="font-size: 1.5rem; margin-bottom: 1rem;">Contact Information</h3>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 2rem;">
+                        <div>
+                            <strong style="font-size: 1.2rem; color: #0f2a4a;">📧 Email</strong>
+                            <p style="margin-top: 0.5rem; font-size: 1.1rem;">dwayne@pfluglawfirm.com</p>
+                        </div>
+                        <div>
+                            <strong style="font-size: 1.2rem; color: #0f2a4a;">📱 Phone/SMS</strong>
+                            <p style="margin-top: 0.5rem; font-size: 1.1rem;">(843) 305-6958</p>
+                        </div>
+                        <div>
+                            <strong style="font-size: 1.2rem; color: #0f2a4a;">🌐 Websites</strong>
+                            <p style="margin-top: 0.5rem; font-size: 1.1rem;">wallaceneuroexpert.com<br>247legalintake.com</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="success-box" style="margin-top: 2rem;">
+                    <strong style="font-size: 1.3rem;">✨ Thank You for Your Interest!</strong>
+                    <p style="margin-top: 0.5rem; font-size: 1.1rem;">We're excited to help you serve your clients better. Both services are fully operational and ready to support your practice.</p>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div style="margin-top: 3rem; padding: 2rem; background: #0f2a4a; color: white; border-radius: 15px; text-align: center;">
+                <p style="font-size: 0.95rem; opacity: 0.9;">
+                    <strong>Document Version:</strong> 1.0 | <strong>Last Updated:</strong> April 1, 2026<br>
+                    <strong>Services:</strong> Wallace Neuro Expert & 24/7 Legal Intake<br>
+                    <strong>Status:</strong> 100% Operational - Conference Ready
+                </p>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
